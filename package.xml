@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rumman_project</name>
+  <version>0.1.0</version>
+  <description>Gazebo world, launch and colour detection for colour-based pick-and-place with OpenManipulator-X</description>
+  <maintainer email="syedrummanaziz8@gmail.com">Rummaan</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_ros_control</exec_depend>
+  <exec_depend>open_manipulator_description</exec_depend>
+  <exec_depend>open_manipulator_gazebo</exec_depend>
+  <exec_depend>xacro</exec_depend>
+</package>

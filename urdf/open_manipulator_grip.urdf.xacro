@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot name="open_manipulator" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find open_manipulator_description)/urdf/open_manipulator_robot.urdf.xacro"/>
+
+  <gazebo reference="gripper_link">
+    <kp>100000.0</kp>
+    <kd>1.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>100.0</mu2>
+    <maxVel>0.0</maxVel>
+    <minDepth>0.002</minDepth>
+  </gazebo>
+
+  <gazebo reference="gripper_link_sub">
+    <kp>100000.0</kp>
+    <kd>1.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>100.0</mu2>
+    <maxVel>0.0</maxVel>
+    <minDepth>0.002</minDepth>
+  </gazebo>
+
+</robot>

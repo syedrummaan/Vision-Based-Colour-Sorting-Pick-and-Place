@@ -1,0 +1,25 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="paused" default="true"/>
+  <arg name="use_sim_time" default="true"/>
+
+  <!-- Our world: table, 3 buckets, 3 cubes, pick platform, overhead camera -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find rumman_project)/worlds/sorting_table.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+  </include>
+
+  <!-- Load the URDF (original robot + finger friction) into the ROS Parameter Server -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro '$(find rumman_project)/urdf/open_manipulator_grip.urdf.xacro'"/>
+
+  <!-- Spawn the arm on the table top (table surface is at z = 0.40 m) -->
+  <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+        args="-urdf -model open_manipulator -x 0.0 -y 0.0 -z 0.40 -J gripper_sub 0.005 -param robot_description"/>
+
+  <!-- Same controller setup as open_manipulator_gazebo.launch -->
+  <include file="$(find open_manipulator_gazebo)/launch/controller_utils.launch"/>
+  <include file="$(find open_manipulator_gazebo)/launch/open_manipulator_controller.launch"/>
+</launch>

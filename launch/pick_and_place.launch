@@ -1,0 +1,7 @@
+<launch>
+  <!-- execute:=false only prints the planned joint angles; execute:=true moves the arm -->
+  <arg name="execute" default="false"/>
+  <node name="pick_and_place" pkg="rumman_project" type="pick_and_place.py" output="screen">
+    <param name="execute" value="$(arg execute)"/>
+  </node>
+</launch>
